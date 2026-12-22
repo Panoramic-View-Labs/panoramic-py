@@ -4,7 +4,7 @@ Thin Python 3.11+ package (`panoramic-view`) for **Panoramic View Labs** with ze
 
 ## Features
 
-- `panoramic_view.semconv` — generated `panoramic.*` constants and `METRIC_SAFE_ATTRIBUTES` from [`Panoramic-View-Labs/spec`](https://github.com/Panoramic-View-Labs/spec).
+- `panoramic_view.semconv` — generated `panoramic.*` constants and `METRIC_SAFE_ATTRIBUTES` from [`panoramicviewlabs/spec`](https://github.com/panoramicviewlabs/spec).
 - `with_run(...)` & `gate(...)` — `contextvars`-backed identity propagation across sync and `asyncio` execution.
 - `subprocess_env()` — exports `PANORAMIC_*` and `TRACEPARENT` for child CLI/tool invocations.
 - `JsonlSink` / `sink_from_env()` — validates and appends `panoramic.event.v1` lines to `PANORAMIC_SINK` or `ZDOTS_APP_LOG`.
