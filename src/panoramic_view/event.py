@@ -28,7 +28,7 @@ from .semconv import (
 PANORAMIC_EVENT_SCHEMA_V1 = "panoramic.event.v1"
 
 VALID_COHORTS = frozenset({"operational", "control"})
-VALID_ROLES = frozenset({"ingress", "egress", "handoff", "gate", "checkpoint", "error"})
+VALID_ROLES = frozenset({"ingress", "egress", "handoff", "gate", "checkpoint", "interrupt", "error"})
 VALID_DISPOSITIONS = frozenset({"continued", "held", "deferred", "rejected", "failed"})
 
 

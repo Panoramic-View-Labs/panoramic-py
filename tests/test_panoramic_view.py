@@ -11,9 +11,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "src"))
 from panoramic_view import (  # noqa: E402
     Carrier,
     JsonlSink,
+    NarrativeContract,
     ValidationError,
     build_event,
     current_carrier,
+    evaluate_narrative_tension,
     extract_headers,
     from_env,
     gate,
@@ -122,6 +124,29 @@ class PanoramicPyTests(unittest.TestCase):
                     check=False,
                 )
                 self.assertEqual(res.returncode, 0, res.stderr)
+
+    def test_interrupt_role_and_narrative_tension(self) -> None:
+        ev = build_event(
+            journey_id="j-int",
+            run_id="r-int",
+            workflow_id="media",
+            flow_id="media.v1",
+            cohort="control",
+            checkpoint_id="boundary.dead_man_timeout",
+            outcome="failed",
+            boundary={"pair_id": "pair-hang", "role": "interrupt"},
+            service={"name": "sweeper"},
+        )
+        validate_event(ev)
+        contract = NarrativeContract(
+            stated_purpose="Transcribe and publish assets.",
+            promise="Close every pair cleanly.",
+            assumptions=("NVMe workspace has headroom.",),
+            acceptable_interrupts=("timeout",),
+        )
+        res = evaluate_narrative_tension(contract, [ev])
+        self.assertEqual(res["tension"], "broken_promise")
+        self.assertEqual(res["assumptions"], ["NVMe workspace has headroom."])
 
 
 if __name__ == "__main__":

@@ -22,18 +22,21 @@ from .event import (
     validate_event,
 )
 from .otel import attach_to_span, extract_otel_context, span_attributes
+from .narrative import NarrativeContract, evaluate_narrative_tension
 from .semconv import METRIC_SAFE_ATTRIBUTES
 
 __all__ = [
     "Carrier",
     "JsonlSink",
     "METRIC_SAFE_ATTRIBUTES",
+    "NarrativeContract",
     "NopSink",
     "PANORAMIC_EVENT_SCHEMA_V1",
     "ValidationError",
     "attach_to_span",
     "build_event",
     "current_carrier",
+    "evaluate_narrative_tension",
     "extract_headers",
     "extract_otel_context",
     "from_env",
